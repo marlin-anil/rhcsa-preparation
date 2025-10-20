@@ -12,6 +12,7 @@
 # user user root for administartor access, or u can use sudo for privillage access
 # 
 nmui
+```
 
 
 #### Create hostname server1.example.com & server2.example.com
@@ -41,5 +42,6 @@ vi /etc/hosts
 # Follwing this command for reboot
 sudo reboot
 # U can press "arrow" for disturb prosessing start and enter to edit grub with press "e"
-# 
+#
+```
 
