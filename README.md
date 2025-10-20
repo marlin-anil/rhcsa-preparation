@@ -1,10 +1,19 @@
 # rhcsa-preparation EXAM RHEL10
-## Berikut adalah contoh example task exam 
+
 ### Prerequisted :
 - 2 server
 - OS rhel 10
 
-### Skenario, buat user dengan nama rhcsa1 dan rhcsa 2 pastikan memiliki hak root / administrator
+### Following this scenario
+#### referense from : http://10.20.10.251:8001/courses/rhcsa
+
+#### For network configuration i prefer to use nmtui (NetworkManager UI) to set set network configuration
+```
+# user user root for administartor access, or u can use sudo for privillage access
+# 
+nmui
+
+
 #### Create hostname server1.example.com & server2.example.com
 ```
 # run this command to each server
@@ -17,7 +26,7 @@ hostnamectl set-hostname server2.example.com
 useradd anna
 # wheel is a Administrator gorup in rhel or linux
 usermod -aG wheel anna
-# for verify
+# for verify, use the following command 
 sudo whoami
 ```
 ### Makesere both server can resolution 
@@ -28,4 +37,9 @@ vi /etc/hosts
 ```
 
 ### remove the root password with rd.break
+```
+# Follwing this command for reboot
+sudo reboot
+# U can press "arrow" for disturb prosessing start and enter to edit grub with press "e"
+# 
 
