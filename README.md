@@ -37,11 +37,28 @@ vi /etc/hosts
 10.100.36.199  server1.example.com
 ```
 
-### remove the root password with rd.break
+### remove the root password with change password on boot menu
 ```
 # Follwing this command for reboot
 sudo reboot
 # U can press "arrow" for disturb prosessing start and enter to edit grub with press "e"
-#
+# Add init=/bin/bash after line and then press ctrl + x
+# mount root file system, with access rw
+mount -o remount rw, /
+# Change the password
+passwd
+# create file /.autorelabel
+touch /.autorelabel
+# for restart
+exec /usr/lib/systemd/systemd
 ```
+
+### Configuring repositories access
+```
+# Create ISO file /rhel10.iso based on the installation dvd, withh dd command for convert and copy
+dd if=/dev/sr0 of=/rhel10.iso bs=1M
+# Create Repo Directory
+mkdir repo
+# Add entries on fstab file configuration
+
 
