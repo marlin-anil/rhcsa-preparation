@@ -141,6 +141,19 @@ UUID="3d91e82e-1ca7-4643-837e-97de9d25f4a7"     none            swap    defaults
 swapon -a
 # For Checking use of memory on type megabytes
 free -m
+```
+
+### Create lvm and rezise
+```
+# Create LVM with name myfiles uses 8MiB extents
+
+# Configure use 75 extents
+# Format t with xfs filesystem and ensure it mounts persistently on /mnt/data
+# Increase the size of the /logical volume by 5GiB
+# Create volume group
+
+```
+
 
 
 
