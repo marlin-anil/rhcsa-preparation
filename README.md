@@ -42,25 +42,29 @@ sudo whoami
 10.100.36.62  server2.example.com  server1
 ```
 
-### remove the root password with change password on boot menu
-- On server 1
+## Case
+Makesure u can change the password of the root user on boot menu, for entering the server 2
+
+### remove the root password with change password on boot menu, try on server 2 
 ```
 # Follwing this command for reboot
 sudo reboot
 # U can press "arrow" for disturb prosessing start and enter to edit grub with press "e"
 # Add init=/bin/bash after line and then press ctrl + x
-# mount root file system, with access rw
+# Mount root file system, with access rw
 mount -o remount rw, /
 # Change the password
 passwd
-# create file /.autorelabel
+# Create file /.autorelabel
 touch /.autorelabel
 # for restart
 exec /usr/lib/systemd/systemd
 ```
 
-### Configuring repositories access
-- On server 1
+## Case
+
+
+### Configuring repositories access from server 1
 ```
 # Create ISO file /rhel10.iso based on the installation dvd, withh dd command for convert and copy
 dd if=/dev/sr0 of=/rhel10.iso bs=1M
@@ -115,7 +119,9 @@ gpgcheck=0
 sudo dnf install -y nmap
 ```
 
-### Managing Disk
+## Case 
+
+### Managing Disk, running on root user
 ```
 # For showing blok device on the system
 lsblk
@@ -154,8 +160,29 @@ free -m
 
 ```
 
+## Case 
+Create share group directory /data/sales and ensure that chisha is the owner of that directory, owner and gorup sales can have to the access, read and write files in it. Other user should have no permission at all, and any new file that is created in this directory is group-owned by the group sales automatically, and can only be deleted by chisha, as well as the user created the file  
 
-
+### Managing permission files try on server 2
+```
+# Create group and user
+groupadd sales
+useradd chisha
+# Create user with uid, optionally i just in the mood to try use uid
+useradd -u 1234 ria
+# For showing the user we wa created
+cat /etc/passwd
+# Create a directory from the user root, we use opti -p that's the meaning of parent, so we can create a directory and subdirectory at the onetime
+mkdir -p /data/sales
+# Change the owner and the group owner of the directory
+chown chisha:sales /data/sales
+# Running thats the following command to make a permission like in the case above
+# First entering the directory data
+cd data
+# After that we can run this folllowing command to give permission
+# Okay, i will tell about meaning of 3770, 3 is 2+1 for set permission thats the file with in the subdirectory just can be deleted by the owner file (1) and new file that is created in this directory is group-owned by the group sales automatically (2), and then the 7 is sum for all access ( 4 read, 2 write and 1 for execute) for the owner and the group, 0 for non access to other, the structure (owner,group,other)
+chmod 3770 sales
+```
 
 
 
