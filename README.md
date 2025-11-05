@@ -149,7 +149,12 @@ swapon -a
 free -m
 ```
 
-### Create lvm and rezise
+## Case
+Create logical volume with the name myfiles. Ensure it uses 8MiB extents, configure the volume to use 75 extents, format with the xfs filesystem and ensure it mounts persistenly on /mnt/data, increase the size of the logical volume by 5 GiB, and also create a volume group. 
+Okay breakdown lina, i will tell u about structure storage is like this,
+Physical Volume -> Volume Group -> Logical Volume
+
+### Create lvm and rezise on server1
 ```
 # Create LVM with name myfiles uses 8MiB extents
 
@@ -163,14 +168,21 @@ free -m
 ## Case 
 Create share group directory /data/sales and ensure that chisha is the owner of that directory, owner and gorup sales can have to the access, read and write files in it. Other user should have no permission at all, and any new file that is created in this directory is group-owned by the group sales automatically, and can only be deleted by chisha, as well as the user created the file  
 
-### Managing permission files try on server 2
+### Managing user groups and Managing permission files try on server 2
 ```
-# Create group and user
+# Create secondary group (this not a default gorup by user, we can create or custom) and  create user
 groupadd sales
-useradd chisha
+useradd ria
 # Create user with uid, optionally i just in the mood to try use uid
-useradd -u 1234 ria
-# For showing the user we wa created
+useradd -u 1234 chisha
+# If u want to create a user who ant have access or open interactive shell, example name user is "myapps"
+useradd -s /usr/sbin/nologin myapps
+# If u want to change the mode of user login access, example the username is sasa
+usermod --shell /usr/sbin/nologin sasa
+# the way try to verify that is cannt access login
+sudo su - myapps
+# --> the output This account is currently not available.
+# For showing the user we was created
 cat /etc/passwd
 # Create a directory from the user root, we use opti -p that's the meaning of parent, so we can create a directory and subdirectory at the onetime
 mkdir -p /data/sales
@@ -183,6 +195,7 @@ cd data
 # Okay, i will tell about meaning of 3770, 3 is 2+1 for set permission thats the file with in the subdirectory just can be deleted by the owner file (1) and new file that is created in this directory is group-owned by the group sales automatically (2), and then the 7 is sum for all access ( 4 read, 2 write and 1 for execute) for the owner and the group, 0 for non access to other, the structure (owner,group,other)
 chmod 3770 sales
 ```
+
 
 
 
