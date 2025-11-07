@@ -215,7 +215,53 @@ chmod 3770 sales
 
 ## Case
 
+
 ### Scheduling Job
+Shcedule a systemd timer job that writes "hello folks" to syslog every Monday through Friday at 2 AM. Make sure this job is executed as the user chisha
+```
+# Use command loginctl for let a user keep running background services or processes even after logging out of the system
+loginctl enable-linger chisha
+# creates a directory in your home folder that systemd uses to store your user-level service (hint: individual) and timer units
+mkdir .config/systemd/user
+# Create .service files → define what to run, i use example hello.service
+vi hello.service
+[Unit]
+Description=Shcedule job for write hello works
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/logger "hello folks"
+
+# Create .timer files → define when to run,  i use example hello.timer
+Vi hello.timer
+[Unit]
+Description=This time source
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 02:00:00
+Persistent=true
+Unit=hello.service
+
+[Install]
+WantedBy=default.target
+
+```
+
+##  Case 9
+On serevr2, add the flatpak repository https://dl.flathub.flatpakrepo in such a away that it is accessible for user chisha only
+As user chisha, install the gimp application form this repository, in such a way that it is accessible for this user only
+
+### Managing Flatpak
+```
+# login to user chisha
+ssh chisha@locahost
+# Add repository form source flathub, 
+flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+# For showing the remote we add before
+flatpak remotes --show-details
+# Install the gimp application for user chisa only
+flatpak install --user gimp
+```
 
 
 ## Case 14
@@ -241,7 +287,7 @@ Write the names of these files, as well as the lines with the matching text to t
 
 ### Finding Patterns in Files
 ```
-# For finding the files with name like above
+# For finding the files with name Administrator and administrator in drectory /etc, use * for showing all like the pattern
 grep -R '[Aa]dministrator' /etc/*
 # Write the names of these files in /root/administratorfiles.txt
 grep -R '[Aa]dministrator' /etc/* > /root/administratorfiles.txt
