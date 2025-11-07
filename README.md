@@ -213,7 +213,39 @@ cd data
 chmod 3770 sales
 ```
 
+## Case
+
 ### Scheduling Job
+
+
+## Case 14
+On server2, finding all files in the /usr directory that have either the SUID or the SGID permission set and a size smaller than 100KiB
+Copy these files to /root/sugidfiles
+
+### Finding files
+```
+# Create a directory
+mkdir /root/sugidfiles
+# Find the file who have SUID Permission an size smaller than 100Kib
+find /usr -perm /4000 -size -100k
+# Find the file who have SGID Permission an size smaller than 100Kib
+find /usr -perm /6000 -size -100k
+# Copy these files to /root/sugidfiles
+find /usr -perm /4000 -size -100k -exec cp {} /root/sugidfiles/ \;
+find /usr -perm /6000 -size -100k -exec cp {} /root/sugidfiles/ \;
+```
+
+## Case 15
+On server2, find all files in the /etc directory and its subdirectories that contain the text "Administrator" or "administrator"
+Write the names of these files, as well as the lines with the matching text to the file /root/administratorfiles.txt
+
+### Finding Patterns in Files
+```
+# For finding the files with name like above
+grep -R '[Aa]dministrator' /etc/*
+# Write the names of these files in /root/administratorfiles.txt
+grep -R '[Aa]dministrator' /etc/* > /root/administratorfiles.txt
+``
 
 
 
