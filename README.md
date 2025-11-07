@@ -125,6 +125,7 @@ sudo dnf install -y nmap
 ```
 # For showing blok device on the system
 lsblk
+# The partition have to type, MBR and GPT, use m for help to showing the code of type, 'g' for GPT
 # Initialized add partition
 fdisk /dev/sda
 # add partition with follow this, press n (new) enter after last sector create 1G or ur recomendation and add one partition again and the and press t for type u can also add swap (virtual memory temporary), after all u can press p for print partition table, and exit and save with w for write table partition
@@ -156,13 +157,29 @@ Physical Volume -> Volume Group -> Logical Volume
 
 ### Create lvm and rezise on server1
 ```
-# Create LVM with name myfiles uses 8MiB extents
-
+# Create volume group, by default extend is 4Mib
+vgcreate vg_data /dev/sdb3
+# if u want to remove volume group
+vgremove vg_data
+# create volume group with extent 8Mib
+vgcreate -s 8Mib vg_data /dev/sdb3
 # Configure use 75 extents
-# Format t with xfs filesystem and ensure it mounts persistently on /mnt/data
-# Increase the size of the /logical volume by 5GiB
-# Create volume group
-
+lvcreate -n myfiles -l 75 vg_data
+# Create directory for mounting
+mkdir /mnt/data
+# Create filesystem with format xfs
+mkfs.xfs /dev/vg_data/myfiles
+# For the presisten mounting setting on /etc/fstab
+/dev/vg_data/myfiles                /mnt/data    xfs    defaults    0 0
+# Increase the size of the /logical volume by 5GiB, the first type we can show the vg who dont have space, in this example i use 'root'
+vgs
+# Use vgextend for add free space, use the free partition
+vgextend root /dev/sdb1
+# Extend logical volume /dev/rhel/root the explanation of option -r for rezise -L for extend
+lvextend rhel -r -L +500M /dev/rhel/root
+# For the format xfs cant be reduce, i hope the exam didnt have thetask of reduce
+# DONT FORGET TO REBOOT
+reboot
 ```
 
 ## Case 
