@@ -142,8 +142,8 @@ blkid | awk 'sda1 { print $2 }'
 blkid | awk '/sda1/ { print $2 }' >> /etc/fstab
 blkid | awk '/sda2/ { print $2 }' >> /etc/fstab
 # Add entries like this following on /etc/fstab file configuration
-UUID="25d4f2f3-f3ef-4439-9cf7-97a2ddb74298"     /mnt/files      ext4    defaults        00
-UUID="3d91e82e-1ca7-4643-837e-97de9d25f4a7"     none            swap    defaults        00
+UUID=25d4f2f3-f3ef-4439-9cf7-97a2ddb74298     /mnt/files      ext4    defaults        00
+UUID=3d91e82e-1ca7-4643-837e-97de9d25f4a7     none            swap    defaults        00
 # For activing all swap space
 swapon -a
 # For Checking use of memory on type megabytes
@@ -212,6 +212,8 @@ cd data
 # Okay, i will tell about meaning of 3770, 3 is 2+1 for set permission thats the file with in the subdirectory just can be deleted by the owner file (1) and new file that is created in this directory is group-owned by the group sales automatically (2), and then the 7 is sum for all access ( 4 read, 2 write and 1 for execute) for the owner and the group, 0 for non access to other, the structure (owner,group,other)
 chmod 3770 sales
 ```
+
+### Scheduling Job
 
 
 
