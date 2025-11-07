@@ -171,7 +171,7 @@ mkdir /mnt/data
 mkfs.xfs /dev/vg_data/myfiles
 # For the presisten mounting setting on /etc/fstab
 /dev/vg_data/myfiles                /mnt/data    xfs    defaults    0 0
-# Increase the size of the /logical volume by 5GiB, the first type we can show the vg who dont have space, in this example i use 'root'
+# Increase the size of the /logical volume by 500 M, the first type we can show the vg who dont have space, in this example i use 'root'
 vgs
 # Use vgextend for add free space, use the free partition
 vgextend root /dev/sdb1
