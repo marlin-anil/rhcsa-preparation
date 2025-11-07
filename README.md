@@ -245,7 +245,7 @@ Write the names of these files, as well as the lines with the matching text to t
 grep -R '[Aa]dministrator' /etc/*
 # Write the names of these files in /root/administratorfiles.txt
 grep -R '[Aa]dministrator' /etc/* > /root/administratorfiles.txt
-``
+```
 
 
 
