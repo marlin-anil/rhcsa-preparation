@@ -256,6 +256,10 @@ Unit=hello.service
 [Install]
 WantedBy=default.target
 
+systemctl daemon-reload
+systemctl enable --now hello.timer
+systemctl --user list-timer
+
 ```
 
 ##  Case 9
